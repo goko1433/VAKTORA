@@ -6,6 +6,10 @@
     <meta name="theme-color" content="#f2f5fa">
     <title>Vaktora · Kişisel finans</title>
     <link rel="stylesheet" href="./dashboard.css?v=8">
+    <style>
+      #recalcDebtSpeed { width:44px; height:44px; display:inline-grid; place-items:center; flex:none; margin:-2px -4px; color:var(--teal); }
+      #recalcDebtSpeed .icon { width:26px; height:26px; padding:5px; box-sizing:border-box; border-radius:50%; background:var(--tint); }
+    </style>
     <link rel="icon" href="./vaktora.svg?v=8" type="image/svg+xml">
     <meta name="apple-mobile-web-app-title" content="Vaktora">
     <script defer src="./dashboard.js?v=8"></script>
@@ -99,7 +103,7 @@
             <section class="account">
               <button class="more" data-panel="cash" aria-label="Kasa işlemleri"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
               <h2>Toplam Kasa Bakiyesi</h2>
-              <div class="sum"><b id="startBalance" class="private"></b><button class="eye" aria-label="Ana sayfadaki tutarları gizle"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
+              <div class="sum"><b id="startBalance" class="private"></b><button type="button" id="recalcDebtSpeed" aria-label="Borç hızını yeniden hesapla" title="Borç hızını yeniden hesapla"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6m5.3 0a7.5 7.5 0 1 0 .2 4"/></svg></button><button class="eye" aria-label="Ana sayfadaki tutarları gizle"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
               <small id="recentDate">Son hareket</small>
               <div class="recent" id="lastCash"></div>
               <a href="#kasa" class="link">Kasa detayına git <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
@@ -604,8 +608,8 @@ function load(){
 }
 
 function save(){
- try{localStorage.setItem(KEY,JSON.stringify(db))}
- catch(e){toast('Depolama alanı dolu olabilir')}
+ try{localStorage.setItem(KEY,JSON.stringify(db));return true}
+ catch(e){toast('Depolama alanı dolu olabilir');return false}
 }
 
 function el(id){return document.getElementById(id)}
@@ -899,6 +903,25 @@ function fillFinance(){
  el('fMonthly').value=f.monthly;
  el('fTarget').value=f.target||'';
  el('fMode').value=f.mode;
+}
+function recalcDebtSpeed(){
+ const f=db.finance,now=Date.now(),target=targetTime();
+ if(!n(f.initial)||!target){toast('Önce ayarlardan hedef tarihini kaydet.');return}
+ if(f.mode!=='target'){toast('Aylık planda hız aylık tutara göre hesaplanır.');return}
+ if(target<=now){toast('Hedef zamanı geçti. Ayarlardan yeni bir hedef seç.');return}
+ if(now<n(f.lastAccrual)){toast('Planın başlangıç zamanı henüz gelmedi.');return}
+
+ // Geçen süreyi plana işle; hedefi, birikimi ve kasa kayıtlarını koru.
+ const elapsedAccrual=accruedAt(now);
+ const previous={remaining:f.remaining,lastAccrual:f.lastAccrual,accrualCarry:f.accrualCarry};
+ const current=Math.max(0,n(f.remaining)-elapsedAccrual);
+ if(current<=0){toast('Yeniden hesaplanacak borç kalmadı.');return}
+ f.remaining=current;
+ f.accrualCarry=n(f.accrualCarry)+elapsedAccrual;
+ f.lastAccrual=now;
+ if(!save()){Object.assign(f,previous);return}
+ updateUI();
+ toast('Hız, kayıtlı hedef tarihine göre hesaplandı.');
 }
 function resetAccrual(){
  const f=db.finance;
@@ -1218,6 +1241,7 @@ function smoothCounter(){
 
 /* BAŞLAT */
 
+el('recalcDebtSpeed').addEventListener('click',recalcDebtSpeed);
 renderAll();
 showAwayTime();
 connectRate();
