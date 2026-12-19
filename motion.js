@@ -91,233 +91,67 @@
   },{rootMargin:'0px 0px 48px'});
   function enterPage() {
     seen.disconnect();
-    const page = $('.page:not([hidden])');
-    page.querySelectorAll('.page-heading,.hero,.card').forEach(el => seen.observe(el));
-    hideHint();
-    clearPointer();
-    scheduleScroll();
+    $('.page:not([hidden])').querySelectorAll('.page-heading,.banners,.favorites,.account,.card').forEach(el=>seen.observe(el));
+    scrollFrame();
   }
-
-  const lens=$('.lens'), dial=$('.dial'), sky=$('.cosmos');
-  function locateLens() {
-    const container=$('#ozet').classList.contains('unplanned') ? sky : dial;
-    if (lens.parentNode!==container) container.append(lens);
+  for(const dialog of document.querySelectorAll('dialog')){
+    new MutationObserver(()=>{if(dialog.open) spring(dialog,p=>({
+      transform:'translateY('+(1-p)*(desktop.matches?16:48)+'px)',opacity:clamp(p)
+    }))}).observe(dialog,{attributes:true,attributeFilter:['open']});
   }
-  new MutationObserver(locateLens).observe($('#ozet'),{attributeFilter:['class']});
-  locateLens();
-  $('#v7overview').addEventListener('milestone',() => {
-    const done=document.querySelectorAll('.v7mile.done');
-    if (done.length) spring(done[done.length-1],p => ({
-      transform:'scale('+(.85+.15*p)+')',opacity:clamp(p)
-    }));
-  });
-
-  const dialog = $('#vkdialog');
-  let closing = null, opening = null;
-  const sheet = p => ({
-    transform:'translate3d(0,'+(1-p)*(desktop.matches ? 18 : 58)+'px,0) scale('+(.97+.03*p)+')',
-    opacity:clamp(p)
-  });
-  new MutationObserver(() => {
-    if (dialog.open) opening = spring(dialog,sheet);
-  }).observe(dialog,{attributes:true,attributeFilter:['open']});
-  function dismiss(event,value) {
-    if (reduced.matches || !dialog.animate) return;
-    event.preventDefault();
-    if (closing) return;
-    opening?.cancel();
-    closing = spring(dialog,p => sheet(1-p),{duration:220});
-    // Preserve the original dialog return value and the native close handler.
-    const complete = () => {
-      closing = null;
-      if (dialog.open) dialog.close(value);
-    };
-    closing.finished.then(complete,complete);
-  }
-  dialog.addEventListener('submit',event => dismiss(event,event.submitter?.value || 'cancel'));
-  dialog.addEventListener('cancel',event => dismiss(event,'cancel'));
-  const toast = $('#toast');
-  new MutationObserver(() => {
-    if (!toast.classList.contains('hidden')) spring(toast,p => ({
-      transform:'translate3d(-50%,'+14*(1-p)+'px,0)',opacity:clamp(p)
-    }));
-  }).observe(toast,{attributeFilter:['class'],childList:true});
-
-  const help = $('.help'), hint = $('#hint');
-  const tips = {
-    ozet:'Borç tutarı, planın ilerleyişine göre hesaplanan bir tahmindir. Gerçek ödemelerini Ödemeler sekmesinde takip edebilirsin.',
-    analiz:'Günlük plan, seçtiğin tarihler arasındaki tahmini azalmayı gösterir. Başlangıç senaryosu kayıtlarını değiştirmez.',
-    kasa:'Aktarılabilir tutar, birikiminin henüz kasaya taşımadığın kısmıdır. Aktarımları kasa hareketlerinden geri alabilirsin.',
-    odemeler:'Bir ödemeyi ödendi olarak işaretlediğinde geçmişe eklenir. Tekrarlayan kayıtlarda bir sonraki vade otomatik hesaplanır.',
-    ayarlar:'Planı yeniden kaydetmek sayacı başlangıç borcuyla başlatır. Verilerini korumak için önce JSON yedeği indirebilirsin.'
-  };
-  let hintMotion;
-  function hideHint() {
-    hintMotion?.cancel();
-    hint.hidden = true;
-    help.setAttribute('aria-expanded','false');
-  }
-  help.addEventListener('click', () => {
-    if (!hint.hidden) return hideHint();
-    hint.textContent = tips[$('.page:not([hidden])').id];
-    help.setAttribute('aria-expanded','true');
-    hint.hidden = false;
-    hintMotion = spring(hint,p => ({transform:'scale('+(.92+.08*p)+')',opacity:clamp(p)}));
-  });
-  document.addEventListener('pointerdown',e => {
-    if (!hint.contains(e.target) && !help.contains(e.target)) hideHint();
-  });
-  help.addEventListener('blur',hideHint);
-  document.addEventListener('keydown',e => { if (e.key==='Escape') hideHint(); });
-
-  // Independent additive press and magnetic transforms on the same control.
-  const interactive = 'button:not(:disabled),a[href],label[for],select,input:not(:disabled)';
   let pressed;
-  function release() {
-    if (!pressed) return;
-    const {el,animation} = pressed;
-    animation.cancel();
-    pressed = null;
-    spring(el,p => ({transform:'scale('+(.972+.028*p)+')'}), {composite:'add'});
-  }
-  function press(target) {
-    const el = target.closest(interactive);
-    if (!el || reduced.matches || !el.animate) return;
-    release();
-    const animation = spring(el,p => ({transform:'scale('+(1-.028*p)+')'}),
-      {composite:'add',duration:155,fill:'forwards'});
-    pressed = {el,animation};
-  }
-  document.addEventListener('pointerdown',e => { if (e.button===0) press(e.target); },{passive:true});
-  for (const type of ['pointerup','pointercancel','keyup','blur']) window.addEventListener(type,release);
-  document.addEventListener('keydown',e => {
-    if (!e.repeat && ['Enter',' '].includes(e.key) && e.target.closest('a,button')) press(e.target);
+  document.addEventListener('pointerdown',e=>{
+    pressed=e.target.closest('button,a,label.btn');
+    if(!pressed||reduced.matches)return;
+    pressed.style.scale='.97';
   });
-
-  // Fixed gradient textures track the pointer. Read layout first, write once per frame.
-  const surfaces = '.card,.hero,.btn,.help,.vkdate,.new-record,.vkquick button,.vkcalhead button,nav,.tabs';
-  const magnets = '.primary,.light,.funds .btn,.vault .good,.help';
-  const light = new WeakMap();
-  let point, lastLights = [], chosen = null, raf = 0, lastTime = 0;
-  const axes = new Map();
-  function clearPointer() {
-    if (!point && !axes.size && !lastLights.length) return;
-    point = {clear:true};
-    schedulePointer();
+  function release(){
+    if(!pressed)return;
+    pressed.style.scale='';
+    spring(pressed,p=>({scale:String(.97+.03*p)}));
+    pressed=null;
   }
-  function schedulePointer() {
-    if (!raf) raf = requestAnimationFrame(track);
-  }
-  function spot(el,on) {
-    if (!light.has(el)) {
-      const layers = [decor('shine'),decor('edge')];
-      el.append(...layers);
-      light.set(el,layers);
-    }
-    for (const layer of light.get(el)) {
-      const from = Number(getComputedStyle(layer).opacity);
-      layer.getAnimations().forEach(a => a.cancel());
-      layer.style.opacity = on ? '1' : '0';
-      spring(layer,p => ({opacity:clamp(from+(Number(on)-from)*p)}));
-    }
-  }
-  function track(time) {
-    raf = 0;
-    const dt = Math.min((time-lastTime)/1000 || .016,.04);
-    lastTime = time;
-    const active = [];
-    let dx=0,dy=0;
-    chosen=null;
-    if (point && (point.clear || !reduced.matches)) {
-      const {x,y,target} = point;
-      for (let el=target?.closest(surfaces); el; el=el.parentElement?.closest(surfaces)) {
-        const rect = el.getBoundingClientRect();
-        active.push({el,x:x-rect.left,y:y-rect.top});
-      }
-      const candidates = point.clear ? [] : (dialog.open ? dialog : document).querySelectorAll(magnets);
-      for (const el of candidates) {
-        if (!el.offsetWidth) continue;
-        const box = el.getBoundingClientRect();
-        const a=x-box.left-box.width/2, b=y-box.top-box.height/2;
-        const gap=Math.hypot(Math.max(0,Math.abs(a)-box.width/2),Math.max(0,Math.abs(b)-box.height/2));
-        if (gap>=34) continue;
-        const pull=(1-gap/34)**2;
-        dx=4.5*Math.tanh(a/46)*pull;
-        dy=3.5*Math.tanh(b/29)*pull;
-        chosen=el;
-        break;
-      }
-      point=null;
-      if (chosen) axes.set(chosen,axes.get(chosen)||{x:0,y:0,vx:0,vy:0});
-      for (const [el,axis] of axes) {
-        axis.tx=el===chosen ? dx : 0;
-        axis.ty=el===chosen ? dy : 0;
-      }
-      for (const {el} of lastLights) if (!active.some(item=>item.el===el)) spot(el,false);
-      for (const {el,x,y} of active) {
-        if (!lastLights.some(item=>item.el===el)) spot(el,true);
-        for (const layer of light.get(el)) {
-          layer.style.setProperty('--mouse-x',x+'px');
-          layer.style.setProperty('--mouse-y',y+'px');
-        }
-      }
-      lastLights = active;
-    }
-    for (const [el,a] of axes) {
-      const steps=Math.ceil(dt*120), h=dt/steps;
-      for (let i=0;i<steps;i++) {
-        a.vx+=((a.tx-a.x)*stiffness-damping*a.vx)*h/mass;
-        a.vy+=((a.ty-a.y)*stiffness-damping*a.vy)*h/mass;
-        a.x+=a.vx*h; a.y+=a.vy*h;
-      }
-      const settled=Math.hypot(a.tx-a.x,a.ty-a.y,a.vx/20,a.vy/20)<.015;
-      if (settled && !a.tx && !a.ty) {
-        el.style.removeProperty('transform');
-        axes.delete(el);
-      } else {
-        el.style.transform='translate3d('+a.x+'px,'+a.y+'px,0)';
-        if (!settled) schedulePointer();
-      }
-    }
-  }
-  document.addEventListener('pointermove', event => {
-    if (event.pointerType!=='mouse' || reduced.matches) return;
-    point={target:event.target,x:event.clientX,y:event.clientY};
-    schedulePointer();
-  },{passive:true});
-  document.documentElement.addEventListener('pointerleave',clearPointer);
-  window.addEventListener('blur',clearPointer);
-
-  const meter=$('.reading'),frost=$('.frost'),brand=$('.brand'),cosmos=$('.cosmos');
-  const tools=[$('.clock'),help,$('nav')];
-  let scrollFrame=0;
-  function scheduleScroll() {
-    if (!scrollFrame) scrollFrame=requestAnimationFrame(() => {
-      scrollFrame=0;
-      const y=Math.max(0,window.scrollY);
-      const range=document.documentElement.scrollHeight-innerHeight;
-      const p=reduced.matches ? 0 : 1-Math.exp(-y/65);
-      meter.style.transform='scaleX('+(range>0 ? clamp(y/range) : 0)+')';
-      frost.style.opacity=.5+.5*p;
-      frost.style.transform='scaleY('+(1-.14*p)+')';
-      brand.style.transform='translateY('+(-5*p)+'px) scale('+(1-.09*p)+')';
-      for (const el of tools) el.style.translate=el.tagName==='NAV' && !desktop.matches ? '' : '0 '+(-5*p)+'px';
-      cosmos.style.transform='translate3d(0,'+(reduced.matches ? 0 : Math.min(18,y*.065))+'px,0)';
+  ['pointerup','pointercancel','blur'].forEach(type=>addEventListener(type,release));
+  const progress=$('.reading'), art=$('.art');
+  let queued=false;
+  function scrollFrame(){
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(()=>{
+      const y=Math.max(0,scrollY);
+      progress.style.transform='scaleX('+clamp(y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
+      if(!reduced.matches) art.style.transform='translateY('+Math.min(y*.05,10)+'px)';
+      queued=false;
     });
   }
-  window.addEventListener('scroll',() => { clearPointer();scheduleScroll(); },{passive:true});
-  window.addEventListener('resize',scheduleScroll);
-  new ResizeObserver(scheduleScroll).observe($('main'));
-  reduced.addEventListener('change',() => {
-    if (reduced.matches) {
-      release();
-      for (const animation of running) animation.cancel();
-      for (const el of axes.keys()) el.style.removeProperty('transform');
-      axes.clear();
-      clearPointer();
-    }
-    scheduleScroll();
+  addEventListener('scroll',scrollFrame,{passive:true});
+  addEventListener('resize',scrollFrame);
+  addEventListener('hashchange',enterPage);
+  let active, last, frame;
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||reduced.matches)return;
+    last=e;
+    if(frame)return;
+    frame=requestAnimationFrame(()=>{
+      frame=0;
+      const node=last.target.closest('.account,.banner,#quick .option,.primary,.round');
+      if(active!==node){
+        active?.classList.remove('lit');
+        if(active)active.style.translate='';
+        active=node;
+      }
+      if(!node)return;
+      const rect=node.getBoundingClientRect(), x=last.clientX-rect.left, y=last.clientY-rect.top;
+      node.style.setProperty('--mouse-x',x+'px');
+      node.style.setProperty('--mouse-y',y+'px');
+      node.classList.add('lit');
+      if(node.matches('.primary,.round'))node.style.translate=((x/rect.width-.5)*5)+'px '+((y/rect.height-.5)*5)+'px';
+    });
   });
-  window.addEventListener('hashchange',enterPage);
+  reduced.addEventListener('change',()=>{
+    if(reduced.matches)for(const motion of running)motion.cancel();
+    art.style.transform='';
+    if(active){active.classList.remove('lit');active.style.translate=''}
+  });
   enterPage();
 })();

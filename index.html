@@ -3,17 +3,15 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0c0c1b">
-    <title>VAKTORA — Zamanla özgürleş</title>
-    <link rel="stylesheet" href="./dashboard.css?v=2">
-    <link rel="icon" href="./vaktora.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#f2f5fa">
+    <title>Vaktora · Kişisel finans</title>
+    <link rel="stylesheet" href="./dashboard.css?v=8">
+    <link rel="icon" href="./vaktora.svg?v=8" type="image/svg+xml">
     <meta name="apple-mobile-web-app-title" content="Vaktora">
-    <script defer src="./dashboard.js?v=2"></script>
-    <script defer src="./motion.js?v=1"></script>
-    <script defer src="./prism.js?v=1"></script>
+    <script defer src="./dashboard.js?v=8"></script>
+    <script defer src="./motion.js?v=8"></script>
   </head>
   <body>
-    <div class="sky" aria-hidden="true"><div class="mesh"></div></div>
     <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
       <symbol id="i-ozet" viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></symbol>
       <symbol id="i-analiz" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l5-6 4 3 5-7"/></symbol>
@@ -29,75 +27,111 @@
       <symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 15 16 4a2.8 2.8 0 0 1 4 4L9 19l-6 2zM14 6l4 4"/></symbol>
       <symbol id="i-backup" viewBox="0 0 24 24"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 3v13m-5-5 5 5 5-5"/></symbol>
       <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4c6-5 8 5 15 0v11c-7 5-10-5-15 0"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 2l9 8v10q0 1-1 1H4q-1 0-1-1z M12 17v4"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></symbol>
+      <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 3l18 18M5 6Q3 8 2 12q8 11 15 5M9 5q8-2 13 7l-2 3M9 9q-2 6 6 6"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 12h.01M12 12h.01M20 12h.01"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 4V2h4v2a7 7 0 0 1 5 7v2l2 3v2H3v-2l2-3v-2a7 7 0 0 1 5-7M10 21q2 2 4 0"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+      <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 3h14v18H5ZM9 8h6m-6 4h4m-4 4h2"/></symbol>
+      <symbol id="i-profile" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2q0-5 8-5t8 5v2Z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="i-add" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM7 12h10m-5-5v10"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2ZM6 15h4"/></symbol>
     </svg>
     <header>
-      <div class="frost" aria-hidden="true"></div>
-      <div class="reading" aria-hidden="true"></div>
       <div class="wrap top">
-        <a class="brand" href="#ozet"><img width="36" height="36" src="./vaktora.svg" alt="">VAKTORA</a>
-        <nav aria-label="Ana menü"><a href="#ozet"><svg class="icon" aria-hidden="true"><use href="#i-ozet"/></svg>Özet</a>
-          <a href="#analiz"><svg class="icon" aria-hidden="true"><use href="#i-analiz"/></svg>Analiz</a>
-          <a href="#kasa"><svg class="icon" aria-hidden="true"><use href="#i-kasa"/></svg>Kasa</a>
-          <a href="#odemeler"><svg class="icon" aria-hidden="true"><use href="#i-odemeler"/></svg>Ödemeler</a>
-          <a href="#ayarlar"><svg class="icon" aria-hidden="true"><use href="#i-ayarlar"/></svg>Ayarlar</a>
-        </nav>
-        <div class="clock" aria-label="Türkiye saati"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="clock">Türkiye saati</span></div>
-        <button type="button" class="help" aria-describedby="hint" aria-label="Ekran hakkında bilgi" aria-expanded="false" aria-controls="hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.1 2.1Q12 12 12 13.5M12 16.7v.1"/></svg></button>
-        <div id="hint" role="tooltip" hidden></div>
+        <a class="brand" href="#ozet"><img width="30" height="30" src="./vaktora.svg?v=8" alt="">Vaktora<span>Kişisel Finans</span></a>
+        <nav aria-label="Ana menü"><a href="#ozet"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Ana Sayfa</a>
+<a href="#kasa"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>Kasam</a>
+<a href="#yeni-kayit"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg>Kayıt Ekle</a>
+<a href="#odemeler"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg>Ödemeler</a>
+<a href="#analiz"><svg class="icon" aria-hidden="true"><use href="#i-analiz"/></svg>Analiz</a>
+</nav>
+        <span id="clock" class="clock"></span>
+        <a href="#ayarlar" class="round" aria-label="Profil ve ayarlar"><svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg></a>
+        <button class="round" data-panel="alerts" aria-label="Bildirimler"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><b hidden id="count"></b></button>
       </div>
+      <div class="reading"></div>
     </header>
     <main class="wrap">
       <section id="ozet" class="page" aria-labelledby="overviewTitle">
-        <div class="page-heading">
-          <h1 id="overviewTitle" tabindex="-1">Genel bakış</h1>
-          <a class="btn primary" href="#yeni-kayit"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Kayıt ekle</a>
+        <h1 id="overviewTitle" tabindex="-1" class="symbols">Ana Sayfa</h1>
+        <div class="front">
+          <div class="banners" aria-label="Öneriler">
+            <article class="banner" id="planBanner">
+              <button class="dismiss" aria-label="Plan önerisini kapat"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              <div class="intro"><small>Borç Planım</small><h2>Hedef tarihini seç, borcunun azalışını takip et.</h2>
+              <a href="#ayarlar" class="light">Plan oluştur</a></div>
+              <div class="with-plan"><small>Borç Planım</small><h2 id="planMessage">Planının ilerlemesini takip et.</h2>
+              <a href="#analiz" class="light">Analizi gör</a></div>
+              <svg class="art" viewBox="0 0 132 112" aria-hidden="true">
+                <ellipse cx="70" cy="100" rx="56" ry="5" fill="#072448"/>
+                <path fill="#006e81" d="M13 48Q13 41 21 39L94 23Q102 22 102 30V84H13Z"/>
+                <g transform="rotate(-19 58 47)"><path fill="#9bebe1" d="M24 13h70v50H24z"/><path fill="#36bfa5" d="M29 18h60v39H29z"/><circle cx="59" cy="37" r="14" fill="#e7fffb"/><path stroke="#057d73" d="M56 28v18q10 0 10-10M51 36l11-4m-11 8 11-4" stroke-width="2.5" fill="none"/></g>
+                <path fill="#ffce47" d="m40 33 70-6 5 46-68 8z"/>
+                <path fill="#f6fbff" d="m49 37 64-5 2 11-65 4z"/>
+                <path fill="#00acaa" d="M13 44q1 5 10 5h88q6 0 6 6v36q0 7-6 7H20q-7 0-7-7Z"/>
+                <path fill="#008e97" d="M13 97 115 51v41q0 6-6 6Z"/>
+                <path fill="#03526c" d="M120 63H94a10 10 0 0 0 0 20h26Z"/>
+                <circle cx="95" cy="73" r="4" fill="white"/>
+                <g fill="#ffc743" stroke="#e3961f" stroke-width="2"><circle cx="33" cy="83" r="19"/><circle cx="33" cy="83" r="15"/></g>
+                <path stroke="#a25e16" d="M30 73v20q11 0 11-11M25 82l12-5m-12 9 12-5" stroke-width="2.6" fill="none"/>
+                <path fill="#fff" d="m13 12 2 8 8 2-8 2-2 8-2-8-8-2 8-2Zm96-7 2 5 5 2-5 2-2 6-2-6-5-2 5-2Z"/>
+              </svg>
+            </article>
+            <article class="banner schedule" id="dueBanner">
+              <button class="dismiss" aria-label="Takvim önerisini kapat"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              <small>Ödeme Takvimi</small><h2 id="dueMessage">Ödemelerini ve hatırlatmalarını tek yerde topla.</h2>
+              <a href="#yeni-kayit" class="light" id="dueAction">Kayıt ekle</a>
+              <svg class="art" viewBox="0 0 132 112" aria-hidden="true"><ellipse cx="68" cy="99" rx="60" ry="5" fill="#037266"/><path fill="#093967" d="M28 24h71l28 73H54Z"/><path fill="#d4edf6" d="M24 25h89L96 98H7Z"/><path fill="white" d="M24 19h89L96 92H7Z"/><path fill="#12355d" d="M24 18h89l-5 23H19Z"/><path stroke="#ffca51" stroke-width="7" stroke-linecap="round" d="M42 10l-4 16m55-16-4 16"/><path fill="none" stroke="#029599" stroke-width="7" d="m38 63 12 12 29-23"/><circle cx="102" cy="78" r="23" fill="#ffd456"/><path fill="none" stroke="#173759" stroke-width="4" d="M102 62v17l10 5"/></svg>
+            </article>
+          </div>
+          <section class="favorites" aria-label="Hızlı işlemler">
+            <div class="tools"><button data-panel="edit">Düzenle</button></div>
+            <div id="quick"></div>
+          </section>
         </div>
-        <div class="overview">
-          <section class="hero" id="v7overview">
-            <div class="cosmos" aria-hidden="true">
-              <div class="stars"></div>
-              <div class="lens"></div>
-            </div>
-            <div class="intro">
-              <div><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>Borç planı</span>
-                <h2>İlk planını oluştur</h2>
-                <p>Borç tutarını ve hedef tarihini gir, ilerlemeni takip et.</p>
-                <a class="btn light" href="#ayarlar">Plan oluştur <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
-              </div>
-
-            </div>
-            <div class="with-plan">
-              <div class="hero-top">
-                <div>
-                  <div class="hero-label">Tahmini kalan borç <span id="v7live">PLAN</span></div>
-                  <div id="v7amount">—</div>
-                  <a class="edit" href="#ayarlar">Planı düzenle <svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></a>
-                </div>
-                <div class="v7ring">
-                  <div class="dial" aria-hidden="true"></div>
-                  <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="v7gradient"><stop stop-color="#b9afff"></stop><stop offset="1" stop-color="#72f3da"></stop></linearGradient></defs><circle cx="60" cy="60" r="49" fill="none" stroke="#ffffff25" stroke-width="6"></circle><circle id="v7ring" cx="60" cy="60" r="49" fill="none" stroke="url(#v7gradient)" stroke-width="6" stroke-linecap="round" style="clip-path:inset(50%)"></circle></svg><div class="v7center">
-                    <b id="v7percent">0%</b><small>Tamamlandı</small>
+        <div class="homegrid">
+          <div class="stack accounts">
+            <section class="account">
+              <button class="more" data-panel="cash" aria-label="Kasa işlemleri"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+              <h2>Toplam Kasa Bakiyesi</h2>
+              <div class="sum"><b id="startBalance" class="private"></b><button class="eye" aria-label="Ana sayfadaki tutarları gizle"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
+              <small id="recentDate">Son hareket</small>
+              <div class="recent" id="lastCash"></div>
+              <a href="#kasa" class="link">Kasa detayına git <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+            </section>
+            <section class="account" id="v7overview">
+              <button class="more" data-panel="debt" aria-label="Plan işlemleri"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+              <h2>Tahmini Kalan Borç</h2>
+              <div class="sum"><b id="v7amount" class="private"></b><span id="v7live" class="with-plan"></span></div>
+              <div class="intro"><small>Borç planı</small><div class="recent">Henüz plan oluşturmadın.</div><a href="#ayarlar" class="link">Plan oluştur <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+              <div class="with-plan"><small>Saniyelik azalma</small><div class="recent private" id="v7speed"></div>
+              <button class="link" id="detailsToggle" aria-controls="breakdown" aria-expanded="false">Plan detaylarını gör <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+              <div class="v7ring with-plan"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="v7gradient"><stop stop-color="#007676"></stop><stop offset="1" stop-color="#00b9aa"></stop></linearGradient></defs><circle cx="60" cy="60" r="49" fill="none" stroke="#e4eeee" stroke-width="6"></circle><circle id="v7ring" cx="60" cy="60" r="49" fill="none" stroke="url(#v7gradient)" stroke-width="6" stroke-linecap="round" style="clip-path:inset(50%)"></circle></svg><div class="v7center">
+                    <b id="v7percent">%0</b>
                   </div>
                 </div>
-              </div>
-              <div class="v7stats">
+              </section>
+            <div id="breakdown" class="stack with-plan" hidden><div class="card totals"><div class="v7stats">
                 <div>
                   <small>Azalan borç</small><b id="v7saved">—</b>
                 </div>
                 <div>
-                  <small>Saniyelik hız</small><b id="v7speed">—</b>
+                  <small>Saniyelik hız</small><b id="detailSpeed">—</b>
                 </div>
                 <div>
                   <small>Günlük hız</small><b id="v7day">—</b>
                 </div>
               </div>
               <div class="v7milestones" id="v7milestones">
-                <span class="v7mile">10%</span><span class="v7mile">25%</span><span class="v7mile">50%</span><span class="v7mile">75%</span><span class="v7mile">100%</span>
+                <span class="v7mile">%10</span><span class="v7mile">%25</span><span class="v7mile">%50</span><span class="v7mile">%75</span><span class="v7mile">%100</span>
               </div>
               <div id="v7next"></div>
-            </div>
-          </section>
-          <section class="card funds with-plan">
+            <section class="funds">
             <div class="card-head">
               <h2><svg class="icon" aria-hidden="true"><use href="#i-kasa"></use></svg>Aktarılabilir tutar</h2>
             </div>
@@ -117,25 +151,7 @@
               </div>
             </div>
             <a class="btn soft" href="#kasa">Kasaya git <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></section>
-          <a href="#kasa" class="card intro vault-link"><h2><svg class="icon" aria-hidden="true"><use href="#i-kasa"/></svg>Kasa bakiyesi</h2><b id="startBalance"></b><span class="link">Kasaya git <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></span></a>
-        </div>
-        <div class="columns">
-          <div class="stack preview">
-            <section class="card upcoming">
-              <div class="card-head">
-                <h2><svg class="icon" aria-hidden="true"><use href="#i-odemeler"/></svg>Sıradaki kayıtlar</h2>
-                <a class="link" href="#odemeler">Tümü <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
-              <div id="upcoming"></div>
-            </section>
-            <section class="card ticker">
-              <div class="card-head">
-                <h2><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg>USDT / TRY</h2>
-                <span class="status" id="wsStatus">BAĞLANIYOR</span></div>
-              <div class="card-body"><span class="exchange">Binance TR</span><strong id="rate">Kur bekleniyor…</strong><small id="rateMeta">Bağlantı kuruluyor</small></div>
-            </section>
-          </div>
-          <div class="stack with-plan">
-            <section class="card debt">
+          </div><section class="card debt">
               <div class="card-head">
                 <h2><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>Plan detayları</h2>
                 <a class="link" href="#analiz">Analiz <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
@@ -179,9 +195,23 @@
                   <label>Durum</label><b id="debtStatus">Aktif</b>
                 </div>
               </div>
+            </section></div>
+          </div>
+          <div class="stack preview">
+            <section class="card upcoming">
+              <div class="card-head">
+                <h2><svg class="icon" aria-hidden="true"><use href="#i-odemeler"/></svg>Ödeme takvimim</h2>
+                <a class="link" href="#odemeler">Tümü <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+              <div id="upcoming"></div>
+            </section>
+            <section class="card ticker">
+              <div class="card-head">
+                <h2><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg>USDT / TRY</h2>
+                <span class="status" id="wsStatus">BAĞLANIYOR</span></div>
+              <div class="card-body"><span class="exchange">Binance TR</span><strong id="rate">Kur bekleniyor…</strong><small id="rateMeta">Bağlantı kuruluyor</small></div>
             </section>
           </div>
-        </div>
+          </div>
       </section>
       <section id="analiz" class="page">
         <div class="page-heading">
@@ -194,7 +224,7 @@
                 <h2><svg class="icon" aria-hidden="true"><use href="#i-analiz"></use></svg>Borç grafiği</h2>
               </div>
               <div class="card-body">
-                <canvas id="financeChart" class="chart" role="img" aria-label="Borç değişimi"></canvas><div class="chart-legend"><span><i style="background:#bfa4ff"></i>Borç değişimi</span></div>
+                <canvas id="financeChart" class="chart" role="img" aria-label="Borç değişimi"></canvas><div class="chart-legend"><span><i style="background:#0c5379"></i>Borç değişimi</span></div>
               </div>
             </section>
             <section class="card">
@@ -203,7 +233,7 @@
               </div>
               <div class="card-body">
                 <p class="empty" id="noVaultChart" hidden>Bu para biriminde henüz kasa hareketi yok.</p>
-                <canvas id="vaultChart" class="chart" role="img" aria-label="Kasa bakiyesi"></canvas><div class="chart-legend"><span><i style="background:#61e9d5"></i>Kasa bakiyesi</span></div>
+                <canvas id="vaultChart" class="chart" role="img" aria-label="Kasa bakiyesi"></canvas><div class="chart-legend"><span><i style="background:#00847f"></i>Kasa bakiyesi</span></div>
               </div>
             </section>
           </div>
@@ -254,18 +284,18 @@
             <div class="donut-area">
               <div class="donut">
                 <svg viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="48" fill="none" stroke="#ffffff1a" stroke-width="12"></circle>
-                  <circle id="donutPaid" cx="60" cy="60" r="48" fill="none" stroke="#bfa4ff" stroke-width="12" stroke-linecap="round" style="clip-path:inset(50%)"></circle>
+                  <circle cx="60" cy="60" r="48" fill="none" stroke="#dce6ee" stroke-width="12"></circle>
+                  <circle id="donutPaid" cx="60" cy="60" r="48" fill="none" stroke="#0c5379" stroke-width="12" stroke-linecap="round" style="clip-path:inset(50%)"></circle>
                 </svg><div class="donut-center">
                   <strong id="donutPercent">%0</strong><small>TAMAMLANDI</small>
                 </div>
               </div>
               <div class="legend">
                 <div class="legend-item">
-                  <span class="dot" style="background:#bfa4ff"></span><span>Azalan: <b id="legendPaid">₺0</b></span>
+                  <span class="dot" style="background:#0c5379"></span><span>Azalan: <b id="legendPaid">₺0</b></span>
                 </div>
                 <div class="legend-item">
-                  <span class="dot" style="background:#57566d"></span><span>Kalan: <b id="legendDebt">₺0</b></span>
+                  <span class="dot" style="background:#dce6ee"></span><span>Kalan: <b id="legendDebt">₺0</b></span>
                 </div>
               </div>
             </div>
@@ -396,6 +426,7 @@
               <div class="card-head">
                 <h2><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Kasa hareketleri</h2>
               </div>
+              <label class="lookup"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" autocomplete="off" placeholder="Kasa hareketlerinde ara" aria-label="Kasa hareketlerinde ara" id="vaultListQuery"></label><p class="empty" id="vaultListEmpty" hidden>Eşleşen kayıt bulunamadı.</p>
               <div class="card-body list" id="vaultList"></div>
             </section>
             <section class="card">
@@ -426,7 +457,8 @@
                   <button class="tab" onclick="setFilter('reminder',this)">Hatırlatmalar</button>
                   <button class="tab" onclick="setFilter('late',this)">Geciken</button>
                 </div>
-                <div id="recordList" class="list"></div>
+                <label class="lookup"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" autocomplete="off" placeholder="Ödeme veya hatırlatma ara" aria-label="Ödeme veya hatırlatma ara" id="recordListQuery"></label><p class="empty" id="recordListEmpty" hidden>Eşleşen kayıt bulunamadı.</p>
+              <div id="recordList" class="list"></div>
               </div>
             </section>
             <section class="card">
@@ -434,7 +466,8 @@
                 <h2><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Ödeme geçmişi</h2>
               </div>
               <div class="card-body">
-                <div id="historyList" class="list"></div>
+                <label class="lookup"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" autocomplete="off" placeholder="Geçmiş ödemelerde ara" aria-label="Geçmiş ödemelerde ara" id="historyListQuery"></label><p class="empty" id="historyListEmpty" hidden>Eşleşen kayıt bulunamadı.</p>
+              <div id="historyList" class="list"></div>
               </div>
             </section>
           </div>
@@ -529,6 +562,10 @@
       </section>
     </main>
     <div id="toast" role="status" class="toast hidden"></div>
+<dialog class="vkdialog" id="menu" aria-labelledby="menuTitle">
+  <div class="vkcalhead"><h2 id="menuTitle"></h2><button aria-label="Kapat" id="closeMenu">×</button></div>
+  <div id="choices"></div>
+</dialog>
 <script>
 'use strict';
 
@@ -957,8 +994,8 @@ function esc(s){
 function renderVault(){
  const e=el('vaultList');
  if(!db.vault.length){e.innerHTML='<div class="empty">Henüz kasa hareketi yok.</div>';return}
- e.innerHTML=db.vault.slice(0,60).map((v,i)=>`
- <div class="item"><div><div class="name">${esc(v.note||'Kasa hareketi')}</div><div class="detail">${new Date(v.date).toLocaleString('tr-TR')} · ${v.currency}</div>${v.source==='accrual'?'<div class="detail" style="color:#bfa4ff">Geri alınabilir aktarım</div>':''}</div>
+ e.innerHTML=db.vault.slice(0,el("vaultListQuery").value.trim()?undefined:60).map((v,i)=>`
+ <div class="item"><div><div class="name">${esc(v.note||'Kasa hareketi')}</div><div class="detail">${new Date(v.date).toLocaleString('tr-TR')} · ${v.currency}</div>${v.source==='accrual'?'<div class="detail" style="color:#0c5379">Geri alınabilir aktarım</div>':''}</div>
  <div><div class="amount">${v.type==='out'?'−':'+'}${money(v.amount,v.currency)}</div><div class="detail">${usdText(v.amount,v.currency)}</div><div class="actions">
  ${v.type==='in'&&v.source!=='debtPayment'?`<button class="btn good mini" onclick="applyVaultToDebt(${i})">Borçtan düş</button>`:''}
  <button class="btn mini" onclick="editVault(${i})">Düzenle</button>
@@ -1025,7 +1062,7 @@ function renderRecords(){
  if(!a.length){e.innerHTML='<div class="empty">Bu bölümde kayıt yok.</div>';return}
  e.innerHTML=a.map(r=>{
   const late=recordTime(r)<Date.now();
-  return `<div class="item"><div><div class="name">${esc(r.name)} ${late?'<small style="color:#d47777">GECİKTİ</small>':''}</div>
+  return `<div class="item"><div><span hidden>${esc(r.note||"")}</span><div class="name">${esc(r.name)} ${late?'<small style="color:#d47777">GECİKTİ</small>':''}</div>
   <div class="detail">${formatDateTime(r.due)} · ${r.type==='payment'?'Ödeme':'Hatırlatma'} · ${r.repeat==='none'?'Tek sefer':r.repeat==='monthly'?'Aylık':'Yıllık'}</div></div>
   <div><div class="amount">${money(r.amount,r.currency)}</div><div class="actions">
   ${r.type==='payment'?`<button class="btn good mini" onclick="pay('${r.id}')">Ödendi</button>`:''}
@@ -1036,7 +1073,7 @@ function renderRecords(){
 function renderHistory(){
  const e=el('historyList');
  if(!db.history.length){e.innerHTML='<div class="empty">Henüz ödeme geçmişi yok.</div>';return}
- e.innerHTML=db.history.slice(0,40).map((h,i)=>`
+ e.innerHTML=db.history.slice(0,el("historyListQuery").value.trim()?undefined:40).map((h,i)=>`
  <div class="item"><div><div class="name">${esc(h.name)}</div><div class="detail">${new Date(h.paidAt).toLocaleString('tr-TR')}</div></div>
  <div><div class="amount">${money(h.amount,h.currency)}</div><div class="actions">
  <button class="btn mini" onclick="editHistory(${i})">Düzenle</button>
@@ -1064,11 +1101,11 @@ function renderExtraHistory(){
 
 function drawCharts(){
  const f=db.finance,r=remaining();
- drawLine('financeChart',[n(f.initial),Math.max(0,(n(f.initial)+r)/2),r,0],['Başlangıç','Ara','Şimdi','Hedef'],'#bfa4ff');
+ drawLine('financeChart',[n(f.initial),Math.max(0,(n(f.initial)+r)/2),r,0],['Başlangıç','Ara','Şimdi','Hedef'],'#0c5379');
  const c=f.currency,values=[0];let sum=0;
  db.vault.slice().reverse().filter(x=>x.currency===c).forEach(x=>{sum+=x.type==='out'?-n(x.amount):n(x.amount);values.push(sum)});
  const v=values.slice(-12);
- drawLine('vaultChart',v,v.map((_,i)=>String(i+1)),'#61e9d5');
+ drawLine('vaultChart',v,v.map((_,i)=>String(i+1)),'#00847f');
 }
 function drawLine(canvasId,values,labels,color){
  const canvas=el(canvasId);if(!canvas)return;
@@ -1076,21 +1113,21 @@ function drawLine(canvasId,values,labels,color){
  canvas.width=width*ratio;canvas.height=height*ratio;
  const ctx=canvas.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);
  const p=22,max=Math.max(1,...values),min=Math.min(0,...values),range=Math.max(1,max-min);
- ctx.clearRect(0,0,width,height);ctx.strokeStyle='#ffffff18';
+ ctx.clearRect(0,0,width,height);ctx.strokeStyle='#dee5ef';
  for(let i=0;i<4;i++){const y=p+(height-p*2)*i/3;ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(width-p,y);ctx.stroke()}
  if(values.length<2)return;
  const points=values.map((v,i)=>({x:p+(width-p*2)*i/(values.length-1),y:height-p-(v-min)/range*(height-p*2)}));
  ctx.beginPath();points.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));
  ctx.lineTo(points[points.length-1].x,height-p);ctx.lineTo(points[0].x,height-p);ctx.closePath();
  const gradient=ctx.createLinearGradient(0,0,0,height);
- gradient.addColorStop(0,color==='#61e9d5'?'rgba(97,233,213,.3)':'rgba(177,142,255,.36)');
- gradient.addColorStop(1,'rgba(177,142,255,0)');
+ gradient.addColorStop(0,color==='#00847f'?'rgba(0,154,154,.3)':'rgba(28,103,159,.36)');
+ gradient.addColorStop(1,'rgba(28,103,159,0)');
  ctx.fillStyle=gradient;ctx.fill();
  ctx.beginPath();points.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));
  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
  points.forEach((q,i)=>{
   ctx.beginPath();ctx.arc(q.x,q.y,3,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
-  ctx.fillStyle='#c7c6db';ctx.font='10px Arial';ctx.textAlign='center';ctx.fillText(labels[i]||'',q.x,height-4);
+  ctx.fillStyle='#5c697a';ctx.font='10px Arial';ctx.textAlign='center';ctx.fillText(labels[i]||'',q.x,height-4);
  });
 }
 
@@ -1202,6 +1239,6 @@ window.addEventListener('beforeunload',()=>{
  if(socket)socket.close();
 });
 </script>
-<script src="./visual-v7.js?v=9"></script>
-<dialog aria-labelledby="vktitle" id="vkdialog" class="vkdialog"><form method="dialog"><div class="vkcalhead"><h2 id="vktitle">Tarih seç</h2><button value="cancel" aria-label="Kapat">×</button></div><small>Türkiye saati · UTC+3</small><div class="vkcalhead"><button type="button" id="vkprev" aria-label="Önceki ay">‹</button><input type="month" id="vkmonth" aria-label="Ay ve yıl"><button type="button" id="vknmonth" aria-label="Sonraki ay">›</button></div><div id="vkgrid" class="vkgrid"></div><div class="vkquick"><button type="button" data-vkquick="now">Şimdi</button><button type="button" data-vkquick="week">+7 gün</button><button type="button" data-vkquick="end">Ay sonu</button></div><div class="vktimepick"><label>Saat<select id="vkhour"></select></label><label>Dakika<select id="vkminute"></select></label></div><div id="vkchosen" class="vkpreview"></div><button value="apply" class="btn primary vkapply">Tarihi uygula</button></form></dialog><script src="./vaktora.js?v=9"></script></body>
+<script src="./visual-v7.js?v=8"></script>
+<dialog aria-labelledby="vktitle" id="vkdialog" class="vkdialog"><form method="dialog"><div class="vkcalhead"><h2 id="vktitle">Tarih seç</h2><button value="cancel" aria-label="Kapat">×</button></div><small>Türkiye saati · UTC+3</small><div class="vkcalhead"><button type="button" id="vkprev" aria-label="Önceki ay">‹</button><input type="month" id="vkmonth" aria-label="Ay ve yıl"><button type="button" id="vknmonth" aria-label="Sonraki ay">›</button></div><div id="vkgrid" class="vkgrid"></div><div class="vkquick"><button type="button" data-vkquick="now">Şimdi</button><button type="button" data-vkquick="week">+7 gün</button><button type="button" data-vkquick="end">Ay sonu</button></div><div class="vktimepick"><label>Saat<select id="vkhour"></select></label><label>Dakika<select id="vkminute"></select></label></div><div id="vkchosen" class="vkpreview"></div><button value="apply" class="btn primary vkapply">Tarihi uygula</button></form></dialog><script src="./vaktora.js?v=8"></script></body>
 </html>
