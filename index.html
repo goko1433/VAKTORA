@@ -103,7 +103,7 @@
             <section class="account">
               <button class="more" data-panel="cash" aria-label="Kasa işlemleri"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
               <h2>Toplam Kasa Bakiyesi</h2>
-              <div class="sum"><b id="startBalance" class="private"></b><button type="button" id="recalcDebtSpeed" aria-label="Borç hızını yeniden hesapla" title="Borç hızını yeniden hesapla"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6m5.3 0a7.5 7.5 0 1 0 .2 4"/></svg></button><button class="eye" aria-label="Ana sayfadaki tutarları gizle"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
+              <div class="sum"><b id="startBalance" class="private"></b><button type="button" id="recalcDebtSpeed" aria-label="İlk borç tutarıyla yeniden başlat ve hızı hesapla" title="İlk borç tutarıyla yeniden başlat ve hızı hesapla"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6m5.3 0a7.5 7.5 0 1 0 .2 4"/></svg></button><button class="eye" aria-label="Ana sayfadaki tutarları gizle"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
               <small id="recentDate">Son hareket</small>
               <div class="recent" id="lastCash"></div>
               <a href="#kasa" class="link">Kasa detayına git <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
@@ -906,22 +906,18 @@ function fillFinance(){
 }
 function recalcDebtSpeed(){
  const f=db.finance,now=Date.now(),target=targetTime();
- if(!n(f.initial)||!target){toast('Önce ayarlardan hedef tarihini kaydet.');return}
- if(f.mode!=='target'){toast('Aylık planda hız aylık tutara göre hesaplanır.');return}
+ if(n(f.initial)<=0||!target){toast('Önce başlangıç borcunu ve hedef tarihini kaydet.');return}
+ if(f.mode!=='target'){toast('Bu düğme hedef tarihli planlarda çalışır.');return}
  if(target<=now){toast('Hedef zamanı geçti. Ayarlardan yeni bir hedef seç.');return}
- if(now<n(f.lastAccrual)){toast('Planın başlangıç zamanı henüz gelmedi.');return}
 
- // Geçen süreyi plana işle; hedefi, birikimi ve kasa kayıtlarını koru.
- const elapsedAccrual=accruedAt(now);
- const previous={remaining:f.remaining,lastAccrual:f.lastAccrual,accrualCarry:f.accrualCarry};
- const current=Math.max(0,n(f.remaining)-elapsedAccrual);
- if(current<=0){toast('Yeniden hesaplanacak borç kalmadı.');return}
- f.remaining=current;
- f.accrualCarry=n(f.accrualCarry)+elapsedAccrual;
- f.lastAccrual=now;
- if(!save()){Object.assign(f,previous);return}
- updateUI();
- toast('Hız, kayıtlı hedef tarihine göre hesaplandı.');
+ // Kasa hareketleri önceki planda kalır. Yeni sayaç, kayıtlı ilk borçla başlar.
+ const history=Array.isArray(f.speedHistory)?f.speedHistory.slice(-99):[];
+ db.finance={...f,remaining:n(f.initial),startedAt:now,lastAccrual:now,
+   transferred:0,extraPaid:0,accrualCarry:0,planId:uid(),speedHistory:history};
+ history.push({start:now,target,speed:ratePerMs()*1000,currency:f.currency,date:now});
+ if(!save()){db.finance=f;return}
+ renderAll();
+ toast('Sayaç ilk borç tutarıyla yeniden başladı. Hedef tarihi değişmedi.');
 }
 function resetAccrual(){
  const f=db.finance;
